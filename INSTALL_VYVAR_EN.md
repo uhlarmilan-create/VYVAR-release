@@ -44,18 +44,30 @@ before the first start.
 
 ## 4. Star catalogues
 
-VYVAR needs local catalogues; build them once from **Settings -> Paths and catalogs** or from the console:
+VYVAR needs local catalogues; without the Gaia catalogue it cannot identify stars. The quickest way is to
+download the two default files ready-made (the author's Google Drive, a temporary service):
+
+| File | Content | Size | Download |
+|------|---------|------|----------|
+| `vyvar_gaia_dr4.db` | Gaia DR4, the whole sky to G = 15 (about 37 million stars) | ~10.5 GB | [Google Drive](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) |
+| `vyvar_objects.db` | AAVSO VSX variable stars + NASA exoplanet hosts | ~0.9 GB | [Google Drive](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) |
+
+Google Drive cannot virus-scan files this large and says so: choose **Download anyway**. With VYVAR closed, put
+both files into `catalogs` of the data folder (section 2); they are the default paths, so nothing has to be set.
+Fainter stars of a field are fetched online on its first night.
+
+Or build them from **Settings -> Paths and catalogs -> Catalog builder** or from the console:
 
 ```
-VYVAR.bat --tool build_gaia -- --mag-limit 16.5
+VYVAR.bat --tool build_gaia -- --release dr4 --healpix-level 5 --workers 2 --mag-limit 15 --out catalogs/vyvar_gaia_dr4.db
 VYVAR.bat --tool build_objects -- --vsx --exoplanets
 VYVAR.bat --tool build_astro_index --
 VYVAR.bat --tool gaia_maintain -- --report
 ```
 
-(Linux: `./vyvar.sh` instead of `VYVAR.bat`.) The Gaia DR3 catalogue takes hours to days to download and
-6-40 GB depending on the faint limit; without it VYVAR cannot identify stars. The blind plate-solve index is
-needed only for frames without RA/Dec in the FITS header.
+(Linux: `./vyvar.sh` instead of `VYVAR.bat`.) The Gaia DR4 build takes one to three days. The blind plate-solve
+index (about 5 GB, built from the Gaia file, no download) is needed only for frames without RA/Dec in the FITS
+header.
 
 ## 5. Site, telescope, camera
 

@@ -43,18 +43,29 @@ pred prvnim spustenim zeptat.
 
 ## 4. Hvezdne katalogy
 
-VYVAR potrebuje mistni katalogy; postavte je jednou v **Settings -> Paths and catalogs** nebo z konzole:
+VYVAR potrebuje mistni katalogy; bez katalogu Gaia nedokaze identifikovat hvezdy. Nejrychlejsi je stahnout oba
+vychozi soubory hotove (Google Disk autora, docasne reseni):
+
+| Soubor | Obsah | Velikost | Stazeni |
+|--------|-------|----------|---------|
+| `vyvar_gaia_dr4.db` | Gaia DR4, cela obloha do G = 15 (asi 37 milionu hvezd) | ~10,5 GB | [Google Disk](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) |
+| `vyvar_objects.db` | promenne hvezdy AAVSO VSX + hostitele exoplanet NASA | ~0,9 GB | [Google Disk](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) |
+
+Google Disk tak velke soubory neumi zkontrolovat na viry a upozorni na to: zvolte **Presto stahnout** (*Download
+anyway*). Pri zavrenem VYVARu vlozte oba soubory do `catalogs` datove slozky (oddil 2); jsou to vychozi cesty,
+nic se nenastavuje. Slabsi hvezdy pole se stahnou online pri jeho prvni noci.
+
+Nebo je postavte v **Settings -> Paths and catalogs -> Catalog builder** nebo z konzole:
 
 ```
-VYVAR.bat --tool build_gaia -- --mag-limit 16.5
+VYVAR.bat --tool build_gaia -- --release dr4 --healpix-level 5 --workers 2 --mag-limit 15 --out catalogs/vyvar_gaia_dr4.db
 VYVAR.bat --tool build_objects -- --vsx --exoplanets
 VYVAR.bat --tool build_astro_index --
 VYVAR.bat --tool gaia_maintain -- --report
 ```
 
-(Linux: `./vyvar.sh` misto `VYVAR.bat`.) Katalog Gaia DR3 se stahuje hodiny az dny a ma 6-40 GB podle limitni
-magnitudy; bez nej VYVAR nedokaze identifikovat hvezdy. Index pro astrometrii naslepo je potreba jen pro snimky
-bez RA/Dec v hlavicce FITS.
+(Linux: `./vyvar.sh` misto `VYVAR.bat`.) Stavba Gaia DR4 trva jeden az tri dny. Index pro astrometrii naslepo
+(asi 5 GB, postavi se ze souboru Gaia, nic se nestahuje) je potreba jen pro snimky bez RA/Dec v hlavicce FITS.
 
 ## 5. Lokalita, dalekohled, kamera
 

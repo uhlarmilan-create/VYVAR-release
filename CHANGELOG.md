@@ -1,5 +1,22 @@
 # Changelog (VYVAR-release)
 
+## 1.0.0-beta - December 2026
+
+- **Gaia DR4** (released 2 December 2026) is the default star catalogue: identification, positions (epoch J2017.5),
+  colours and the photometric relations of the DR4 documentation. Fields processed with Gaia DR3 stay on DR3.
+- **Ready-made catalogues to download** - Gaia DR4 for the whole sky to G = 15 (~10.5 GB) and the VSX + exoplanet
+  objects (~0.9 GB) from the author's Google Drive (README, manual section 2.2), so they need not be built. The
+  default catalogue path is now `catalogs/vyvar_gaia_dr4.db`.
+- **Zero point in Sloan g, r, i** from each comparison star's Gaia synthetic photometry (GSPC-DR4; GSPC-DR3 for the
+  bright stars 11.5 <= G < 13.6, which DR4 does not cover); the DR4 relations are biased for red stars.
+- Gaia DR4 duplicates (two entries within 0.12") are one star; comparison stars need primary Gaia photometry; VSX
+  stars named after a Gaia DR3 source keep that identity in DR4.
+- **Live view** follows every observation group of the folder (for example g and r in turn) on its own.
+- Settings -> Catalog builder also downloads the minor-planet and comet orbits (MPC) and the OpenNGC galaxies;
+  every server address is in `servers.json` next to `config.json`, with its status in Settings -> Servers.
+- Faster frame quality control and per-frame catalogue steps on multi-core computers.
+- New sample report (BO CVn, 23 April 2026) made with this version.
+
 ## 0.9.0b1 - updated packages of 25 November 2026
 
 Same version (beta testing); new packages replace the earlier 0.9.0b1 downloads.

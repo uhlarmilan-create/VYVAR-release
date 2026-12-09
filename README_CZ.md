@@ -13,12 +13,15 @@ astrometricky vyresene svetelne krivky s exportem pro AAVSO a VarAstro a s PDF r
 **Ke stazeni:** [Releases](https://github.com/uhlarmilan-create/VYVAR-release/releases) -
 `VYVAR-<verze>-win64.zip` (Windows), `VYVAR-<verze>-linux-x64.tar.gz` (Linux) nebo
 `VYVAR-<verze>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5) se souborem `SHA256SUMS`.
-Aktualni verze: **0.9.0b1 (beta)**.
+Aktualni verze: **1.0.0-beta** (s Gaia DR4).
 
 **Prirucka:** [cesky (PDF)](docs/VYVAR_Manual_CZ.pdf) - [anglicky (PDF)](docs/VYVAR_Manual_EN.pdf).
 
-**Ukazkovy report:** [BO CVn, 23. 4. 2026 (PDF, 79 stran)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - co vytvori zpracovani jedne noci
+**Ukazkovy report:** [BO CVn, 23. 4. 2026 (PDF, 51 stran)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - co vytvori zpracovani jedne noci
 (souradnice pozorovaciho stanoviste jsou zacernene).
+
+**Hvezdne katalogy ke stazeni:** [Gaia DR4, cela obloha do G = 15](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) (`vyvar_gaia_dr4.db`, ~10,5 GB) a
+[promenne VSX + hostitele exoplanet](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) (`vyvar_objects.db`, ~0,9 GB) - viz nize.
 
 Kapitola 2 prirucky je navod k instalaci; kratka verze je v [INSTALL_VYVAR_CZ.md](INSTALL_VYVAR_CZ.md).
 
@@ -29,17 +32,19 @@ Kapitola 2 prirucky je navod k instalaci; kratka verze je v [INSTALL_VYVAR_CZ.md
 ## Co umi
 
 - Jedno tlacitko (nebo jeden prikaz) zpracuje noc: prohledani, kalibrace (dark, flat, knihovna kalibraci),
-  kontrola kvality snimku, zarovnani, astrometrie proti Gaia DR3, aperturni fotometrie, ensemble srovnavacich
+  kontrola kvality snimku, zarovnani, astrometrie proti Gaia DR4, aperturni fotometrie, ensemble srovnavacich
   hvezd, systematiky, casove znacky (BJD_TDB), statistiky promennosti.
 - Cile jsou zname promenne hvezdy a hostitele exoplanet v poli (AAVSO VSX, NASA exoplanet archive);
   novi kandidati promennosti se oznaci.
-- Mono i jednosnimkove barevne (OSC) kamery; barevna transformace do pasem Johnson-Cousins podle Gaia.
+- Mono i jednosnimkove barevne (OSC) kamery; barevna transformace do pasem Johnson-Cousins podle Gaia; v pasmech
+  Sloan g, r, i maji srovnavaci hvezdy magnitudy ze synteticke fotometrie Gaia.
 - Export v AAVSO Extended Format a pro VarAstro, PDF reporty s matici metod a referencemi.
 - Rozhrani (mistni webova stranka) a nocni beh z prikazove radky spousteji stejny kod.
 - **Live view** behem pozorovani: kazdy novy snimek, ktery kamera ulozi, prida bod do svetelne krivky kazde
   zakrytove dvojhvezdy (VSX EA, EB, EW) a hvezdy RR Lyrae v poli - vsech najednou, kazda ve vlastnim malem grafu.
-  Je to rychly nahled (aperturni fotometrie proti nejvyse trem srovnavacim hvezdam podobne barvy); krivky
-  k publikaci da nasledne plne zpracovani noci. Popis je v kapitole 5 prirucky.
+  Je to rychly nahled (aperturni fotometrie proti nejvyse trem srovnavacim hvezdam podobne barvy); snimky vice
+  filtru nebo expozic v jedne slozce (napr. stridane g a r) sleduje kazdou skupinu zvlast. Krivky k publikaci da
+  nasledne plne zpracovani noci. Popis je v kapitole 5 prirucky.
 
 ![Promennost](img/gui_variability.jpg)
 
@@ -52,12 +57,34 @@ Kapitola 2 prirucky je navod k instalaci; kratka verze je v [INSTALL_VYVAR_CZ.md
   doporuceno 8 GB pameti a SSD pro katalogy. Balicek je sestaven a otestovan na emulovanem ARM64, rychlost na
   skutecnem Pi zatim nebyla zmerena. Podrobnosti v oddilu 2.1 prirucky.
 - Instalacni balicek obsahuje vlastni Python; nic dalsiho neni treba instalovat.
-- Misto na disku pro mistni hvezdne katalogy: Gaia DR3 6-40 GB (podle limitni magnitudy), objekty asi 1 GB,
-  volitelny index pro astrometrii naslepo asi 7 GB. Katalogy si VYVAR jednou postavi sam.
+- Misto na disku pro mistni hvezdne katalogy: Gaia DR4 asi 10,5 GB, objekty asi 1 GB, volitelny index pro
+  astrometrii naslepo asi 5 GB. Katalogy se stahnou hotove (nize) nebo si je VYVAR jednou postavi sam.
+
+## Hvezdne katalogy - hotove ke stazeni
+
+VYVAR potrebuje mistni katalog Gaia a katalog cilu. Misto stavby (u Gaia jeden az tri dny) si je stahnete
+hotove. Autor je sdili na Google Disku; jde o docasne reseni, dokud VYVAR nebude mit vlastni server ke stahovani,
+a odkazy zde jsou vzdy aktualni.
+
+| Soubor | Obsah | Velikost | Stazeni |
+|--------|-------|----------|---------|
+| `vyvar_gaia_dr4.db` | Gaia DR4, cela obloha do G = 15: asi 37 milionu hvezd | ~10,5 GB | [Google Disk]({G}) |
+| `vyvar_objects.db` | promenne hvezdy AAVSO VSX a hostitele exoplanet z NASA Exoplanet Archive | ~0,9 GB | [Google Disk]({O}) |
+
+1. Stahnete oba soubory. Google Disk tak velke soubory neumi zkontrolovat na viry a upozorni na to: zvolte
+   **Presto stahnout** (*Download anyway*).
+2. Pri zavrenem VYVARu je vlozte do slozky `catalogs` sve datove slozky (`%LOCALAPPDATA%\VYVAR\catalogs` ve
+   Windows, `~/.local/share/vyvar/catalogs` v Linuxu; vznikne pri prvnim spusteni).
+3. Spustte VYVAR: jsou to vychozi soubory katalogu, takze **Settings -> Paths and catalogs** ukaze oba *ready*.
+
+Slabsi hvezdy pole (G > 15) se stahnou online behem prvni noci daneho pole a zustanou ulozene. Index pro
+astrometrii naslepo, potrebny jen pro snimky bez RA/Dec v hlavicce, se postavi ze souboru Gaia v Catalog builderu.
+Cast VSX tam obcas aktualizujte (**Update VSX + exoplanets**). Podrobnosti jsou v oddilu 2.2 prirucky. Data Gaia:
+mise ESA Gaia (Gaia Collaboration, Brown et al. 2026); VSX: AAVSO; hostitele exoplanet: NASA Exoplanet Archive.
 
 ## Stav
 
-0.9.0b1 je prvni verejna beta. Overenou cestou je aperturni fotometrie (kapitola 21 prirucky); fotometrie ePSF
+1.0.0-beta je beta verze. Overenou cestou je aperturni fotometrie (kapitola 21 prirucky); fotometrie ePSF
 je oznacena jako beta a ve vychozim stavu je vypnuta. Vysledky pred zverejnenim zkontrolujte a problemy hlaste
 v [Issues](https://github.com/uhlarmilan-create/VYVAR-release/issues).
 Muzete take napsat autorovi: [uhlar.milan@gmail.com](mailto:uhlar.milan@gmail.com?subject=VYVAR), predmet **VYVAR**.

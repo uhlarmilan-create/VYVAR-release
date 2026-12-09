@@ -19,10 +19,11 @@ every choice the program makes is recorded, so a result can be checked and repro
 
 | | |
 |---|---|
-| **Current version** | **0.9.0b1** - first public beta |
+| **Current version** | **1.0.0-beta** - with Gaia DR4 |
 | **Download** | [Releases](https://github.com/uhlarmilan-create/VYVAR-release/releases): `VYVAR-<version>-win64.zip` (Windows), `VYVAR-<version>-linux-x64.tar.gz` (Linux), `VYVAR-<version>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5), `SHA256SUMS` |
 | **User manual** | [English (PDF)](docs/VYVAR_Manual_EN.pdf) - [Czech (PDF)](docs/VYVAR_Manual_CZ.pdf) |
-| **Sample report** | [BO CVn, 23 April 2026 (PDF, 79 pages)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - what a night run produces |
+| **Sample report** | [BO CVn, 23 April 2026 (PDF, 51 pages)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - what a night run produces |
+| **Star catalogues** | Ready-made download: [Gaia DR4, whole sky to G = 15](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) (~10.5 GB), [VSX + exoplanet hosts](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) (~0.9 GB) - see below |
 | **Installation** | [INSTALL_VYVAR_EN.md](INSTALL_VYVAR_EN.md) (short) - chapter 2 of the manual (full) |
 | **License** | Free to download and use, including commercial use - [LICENSE](LICENSE) |
 | **Contact** | [uhlar.milan@gmail.com](mailto:uhlar.milan@gmail.com?subject=VYVAR) - subject **VYVAR** |
@@ -41,7 +42,7 @@ and the methods with their references (Part III).
 | 3 | Calibration | Each light is dark-subtracted and flat-fielded with masters from the calibration library; a calibration gate checks the result. |
 | 4 | Frame QC | Every frame is measured (noise, sky, FWHM, elongation, transparency); only real failures are rejected. |
 | 5 | Preprocess | The sky background surface is removed, defect pixels are repaired. |
-| 6 | Plate solve | The best frame becomes the MASTERSTAR, the reference of the night, plate-solved against Gaia DR3. |
+| 6 | Plate solve | The best frame becomes the MASTERSTAR, the reference of the night, plate-solved against Gaia DR4. |
 | 7 | Alignment | Every frame is registered onto the MASTERSTAR pixel grid. |
 | 8 | Per-frame catalogues | Every star of the MASTERSTAR is measured on every frame. |
 | 9 | Targets and comparison stars | Known variables (AAVSO VSX) and exoplanet hosts in the field become targets; comparison stars are chosen for each. |
@@ -61,7 +62,7 @@ and the methods with their references (Part III).
 - The **PDF Summary Measure Report**: a page per target with its light curve, check star and comparison stars,
   plus the field map, a Hertzsprung-Russell diagram of the field, the field variability search and the exact
   settings and code version of the run.
-  Example: the [report of one night of BO CVn](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) (29 light curves, 146 frames; the observing-site
+  Example: the [report of one night of BO CVn](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) (29 light curves, 126 frames; the observing-site
   coordinates are blacked out).
 - A list of **new variable-star candidates** found in the field.
 - Interactive views of all of this in the graphical interface (a local web page in your browser).
@@ -73,8 +74,9 @@ and the methods with their references (Part III).
 Point **Live view** at the folder your capture program saves the lights into: every new light adds a point to
 the light curve of every eclipsing binary (VSX EA, EB, EW) and RR Lyrae star of the field, a few seconds after it is
 written - all of them at once, each in its own small chart. It is a quick look (aperture photometry against at
-most three comparison stars of similar colour, saturated and too faint stars left out); the light curves you
-publish come from the full night run afterwards. Chapter 5 of the manual describes it.
+most three comparison stars of similar colour, saturated and too faint stars left out). Lights of several
+filters or exposures in one folder (for example g and r in turn) are followed each in its own group. The light
+curves you publish come from the full night run afterwards. Chapter 5 of the manual describes it.
 
 ![Live view: nine eclipsing and RR Lyrae stars of the field during a night of BO CVn](img/gui_live_view.jpg)
 
@@ -84,8 +86,32 @@ publish come from the full night run afterwards. Chapter 5 of the manual describ
   channels and each channel is measured on its own.
 - FITS files as written by the usual capture programs; camera, telescope and observing site are entered once in
   the interface.
-- Gaia DR3 is the astrometric and photometric reference; VYVAR builds a local copy of the catalogues once
-  (Settings -> Paths and catalogs, or `VYVAR.bat --tool build_gaia`).
+- Gaia DR4 (released 2 December 2026) is the astrometric and photometric reference; in Sloan g, r, i the
+  comparison stars take their magnitudes from Gaia synthetic photometry. VYVAR uses local copies of the catalogues:
+  download them ready-made (next section) or build them once (Settings -> Paths and catalogs).
+
+## Star catalogues - ready-made download
+
+VYVAR needs a local Gaia catalogue and a catalogue of the targets. Instead of building them (one to three days for
+Gaia), download them ready-made. The author shares them on Google Drive; this is a temporary service until VYVAR
+has its own download server, and the links here are kept current.
+
+| File | Content | Size | Download |
+|------|---------|------|----------|
+| `vyvar_gaia_dr4.db` | Gaia DR4, the whole sky to G = 15: about 37 million stars | ~10.5 GB | [Google Drive](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) |
+| `vyvar_objects.db` | AAVSO VSX variable stars and NASA Exoplanet Archive hosts | ~0.9 GB | [Google Drive](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) |
+
+1. Download both files. Google Drive cannot scan files this large for viruses and says so: choose
+   **Download anyway**.
+2. With VYVAR closed, put them into the folder `catalogs` of your data folder (`%LOCALAPPDATA%\VYVAR\catalogs` on
+   Windows, `~/.local/share/vyvar/catalogs` on Linux; created at the first start).
+3. Start VYVAR: these are the default catalogue files, so **Settings -> Paths and catalogs** shows both *ready*.
+
+Fainter stars of a field (G > 15) are fetched online during the first night of that field and kept. The blind
+plate-solve index, needed only for frames without RA/Dec in the header, is built from the Gaia file in the
+Catalog builder. Update the VSX part from time to time there (**Update VSX + exoplanets**). Manual section 2.2 has
+the details. Gaia data: ESA mission Gaia (Gaia Collaboration, Brown et al. 2026); VSX: AAVSO; exoplanet hosts:
+NASA Exoplanet Archive.
 
 ## Validation
 
@@ -108,9 +134,9 @@ non-linearity or remove cosmic rays.
 |---|---|---|
 | Operating system | Windows 10 / 11 (64-bit), Linux x86-64 with glibc 2.39 (e.g. Ubuntu 24.04), or Raspberry Pi 4 / 5 with a 64-bit OS (new, see below) | Windows 11 |
 | Memory | 8 GB | 16 GB or more for full nights |
-| Disk | 12 GB for the catalogues + 2 GB for the program | 50 GB free for catalogues and data |
+| Disk | 12 GB for the catalogues (17 GB with the blind plate-solve index) + 2 GB for the program | 50 GB free for catalogues and data |
 | Processor | 4 logical CPUs | 8 or more |
-| Network | Needed to build the catalogues; optional during runs | - |
+| Network | Needed to download or build the catalogues and on the first night of a new field (fainter Gaia stars); optional otherwise | - |
 
 The release package brings its own Python; nothing else has to be installed.
 
@@ -126,8 +152,8 @@ tested on emulated ARM64; its speed on a real Pi has not been measured yet. Manu
 3. Windows: double-click `VYVAR.bat`. Linux: `chmod +x vyvar.sh` once, then `./vyvar.sh`.
    The interface opens in your browser at `http://localhost:8501`.
 4. Check the installation: `VYVAR.bat --selftest` (Linux `./vyvar.sh --selftest`) must end with `SELFTEST PASS`.
-5. Build the star catalogues once and enter your site, telescope and camera (manual chapter 2), then process your
-   first night (manual chapter 3).
+5. Download the star catalogues (above) and enter your site, telescope and camera (manual chapter 2), then
+   process your first night (manual chapter 3).
 
 Nights can also be processed from the command line: `VYVAR.bat --night-run -- <options>`
 (`VYVAR.bat --night-run -- --help` lists them). The program files are not code-signed, so Windows SmartScreen may
@@ -137,7 +163,7 @@ ask before the first start.
 
 ## Status and feedback
 
-0.9.0b1 is the first public beta. Check your results before you publish them, and report problems or questions
+1.0.0-beta is a beta release. Check your results before you publish them, and report problems or questions
 in [Issues](https://github.com/uhlarmilan-create/VYVAR-release/issues); the run log (`infolog_<time>.txt` in the
 processed field) helps to answer them.
 
