@@ -39,6 +39,12 @@ Kapitola 2 prirucky je navod k instalaci; kratka verze je v [INSTALL_VYVAR_CZ.md
 - Mono i jednosnimkove barevne (OSC) kamery; barevna transformace do pasem Johnson-Cousins podle Gaia; v pasmech
   Sloan g, r, i maji srovnavaci hvezdy magnitudy ze synteticke fotometrie Gaia.
 - Export v AAVSO Extended Format a pro VarAstro, PDF reporty s matici metod a referencemi.
+- **DEEPSTAR (volitelne)**: fotometrie na stacku snimku noci pro promenne prilis slabe na jednotlive expozice, napriklad
+  kataklyzmicke promenne v minimu - jedna magnituda nebo mez "slabsi nez" na hvezdu a noc, s vlastnim reportem a
+  soubory AAVSO.
+- **Seestar S50**: jednotlive expozice (ne slozeny barevny snimek) se zpracuji tlacitkem RUN VYVAR (non-cal); kamera je
+  v katalogu kamer (kapitola 8 prirucky).
+- **Night batch**: cela noc s vice poli jednim spustenim, jedna podslozka = jedno pole.
 - Rozhrani (mistni webova stranka) a nocni beh z prikazove radky spousteji stejny kod.
 - **Live view** behem pozorovani: kazdy novy snimek, ktery kamera ulozi, prida bod do svetelne krivky kazde
   zakrytove dvojhvezdy (VSX EA, EB, EW) a hvezdy RR Lyrae v poli - vsech najednou, kazda ve vlastnim malem grafu.
@@ -68,8 +74,8 @@ a odkazy zde jsou vzdy aktualni.
 
 | Soubor | Obsah | Velikost | Stazeni |
 |--------|-------|----------|---------|
-| `vyvar_gaia_dr4.db` | Gaia DR4, cela obloha do G = 15: asi 37 milionu hvezd | ~10,5 GB | [Google Disk]({G}) |
-| `vyvar_objects.db` | promenne hvezdy AAVSO VSX a hostitele exoplanet z NASA Exoplanet Archive | ~0,9 GB | [Google Disk]({O}) |
+| `vyvar_gaia_dr4.db` | Gaia DR4, cela obloha do G = 15: asi 37 milionu hvezd | ~10,5 GB | [Google Disk](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) |
+| `vyvar_objects.db` | promenne hvezdy AAVSO VSX a hostitele exoplanet z NASA Exoplanet Archive | ~0,9 GB | [Google Disk](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) |
 
 1. Stahnete oba soubory. Google Disk tak velke soubory neumi zkontrolovat na viry a upozorni na to: zvolte
    **Presto stahnout** (*Download anyway*).

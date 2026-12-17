@@ -56,15 +56,19 @@ and the methods with their references (Part III).
 
 - A **light curve** of every target: time (BJD_TDB), calibrated and differential magnitude, the total error and
   each of its parts, airmass and flags.
-- **AAVSO Extended Format** and **VarAstro** files ready for submission, with a header that states the method,
-  the comparison stars, the check star and the citations of the methods that actually ran.
+- **AAVSO Extended Format** and **VarAstro** files ready for submission, one per star, with a short header
+  (setup, time, magnitude scale, aperture, comparison stars, check star, trust). AAVSO files of stars the AAVSO does
+  not take (no AUID) are kept apart.
 - A **trust verdict** (GREEN, YELLOW, RED) for every target, with the reasons in plain words.
 - The **PDF Summary Measure Report**: a page per target with its light curve, check star and comparison stars,
-  plus the field map, a Hertzsprung-Russell diagram of the field, the field variability search and the exact
-  settings and code version of the run.
+  plus the field map, a Hertzsprung-Russell diagram of the field, the field variability search, the methods of the run
+  with their references and the exact settings and code version.
   Example: the [report of one night of BO CVn](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) (29 light curves, 126 frames; the observing-site
   coordinates are blacked out).
 - A list of **new variable-star candidates** found in the field.
+- **DEEPSTAR (optional)**: photometry on the stack of the night's frames for variables too faint for a single exposure,
+  for example cataclysmic variables at minimum - one magnitude or a "fainter than" limit per star and night, with its
+  own report and AAVSO files.
 - Interactive views of all of this in the graphical interface (a local web page in your browser).
 
 ![Variability of a target](img/gui_variability.jpg)
@@ -84,6 +88,9 @@ curves you publish come from the full night run afterwards. Chapter 5 of the man
 
 - Monochrome cameras with any filter, and one-shot colour (OSC) cameras: OSC images are split into their Bayer
   channels and each channel is measured on its own.
+- **Seestar S50**: its single exposures (not the stacked colour image) are processed with RUN VYVAR (non-cal); the camera
+  is in the camera catalogue (manual chapter 8).
+- A whole night with several fields can run as one **night batch**: one subfolder per field.
 - FITS files as written by the usual capture programs; camera, telescope and observing site are entered once in
   the interface.
 - Gaia DR4 (released 2 December 2026) is the astrometric and photometric reference; in Sloan g, r, i the
@@ -124,7 +131,7 @@ by default; the published products are always aperture photometry.
 
 ## What VYVAR does not do
 
-It does not stack images for deep imaging, does not do image subtraction, does not compute times of minimum or
+It does not make deep-sky pictures, does not do image subtraction, does not compute times of minimum or
 fit eclipsing-binary models (it writes a Peranso export for programs that do), and does not correct detector
 non-linearity or remove cosmic rays.
 
@@ -172,7 +179,7 @@ You can also write to the author: [uhlar.milan@gmail.com](mailto:uhlar.milan@gma
 ## Citing VYVAR
 
 If you publish results obtained with VYVAR, please cite it as described in the manual (appendix "How to cite
-VYVAR"), together with the methods listed in the header of your AAVSO / VarAstro files.
+VYVAR"), together with the methods listed in the PDF report of your run.
 
 ## License
 

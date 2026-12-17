@@ -1,5 +1,26 @@
 # Changelog (VYVAR-release)
 
+## 1.0.0-beta - updated packages of December 2026 (second set)
+
+Same version (beta testing); these packages replace the 1.0.0-beta downloads of 9 December 2026. Settings, database,
+catalogues and processed fields stay as they are; replace only the program folder.
+
+- **Seestar S50** and other colour cameras that calibrate their own frames: RUN VYVAR (non-cal) splits the Bayer mosaics
+  into channels (before, the run stopped at the plate solve). The Seestar S50 is in the camera catalogue. Its saturation
+  level is measured from the frames, so saturated stars are no longer taken as comparison stars.
+- **Night batch**: a night folder with one subfolder per field runs as one job (check box on the Pipeline page,
+  `--night-batch` on the command line).
+- **DEEPSTAR** (setting `stack_photometry`, off by default): photometry on the mean of the night's frames for stars too
+  faint for a single exposure - a magnitude or a "fainter than" limit per star, the same Summary Measure Report and one
+  AAVSO file per star. The MASTERSTAR and the light curves do not change.
+- **AAVSO files**: VYVAR asks VSX which stars have an AUID and writes it as the star's identifier; files of stars without
+  one are kept in `_no_auid` (WebObs does not take them).
+- **Shorter headers** of the AAVSO and VarAstro files; the methods and their references are in the Summary Measure Report.
+- Variables of VSX without a Gaia star (for example a nova) are measured when they are detected on the image. Variables
+  without a result are listed with the reason in the report and in the program.
+- ePSF: Select all / Unselect all. Servers: the main page warns only when a part of VYVAR has no answering server.
+- Gaia DR4 is the only catalogue the interface, the builders and the manual describe.
+
 ## 1.0.0-beta - December 2026
 
 - **Gaia DR4** (released 2 December 2026) is the default star catalogue: identification, positions (epoch J2017.5),
