@@ -1,5 +1,17 @@
 # Changelog (VYVAR-release)
 
+## 1.0.0-beta - updated packages of 18 December 2026 (third set)
+
+Same version; these packages replace the 1.0.0-beta downloads of 17 December 2026. Replace only the program folder.
+
+- **DEEPSTAR, sharp stars**: when the stars of the stack are about 2 pixels wide or less, a small aperture holds more
+  light of a star centred on a pixel than of one on a pixel corner. VYVAR now measures this offset on the constant Gaia
+  stars of the stack and takes it off, where it is significant and also helps stars left out of its measurement. The
+  Summary Measure Report shows it ("Pixel phase"). The stack points were checked against AstroImageJ, IRAF, C-Munipack,
+  SExtractor and an independent Siril stack, the correction on five fields from three telescopes. The light curves of
+  single frames do not change.
+- **DEEPSTAR**: the stability of the comparison stars is judged on the single frames only, not on the stack.
+
 ## 1.0.0-beta - updated packages of December 2026 (second set)
 
 Same version (beta testing); these packages replace the 1.0.0-beta downloads of 9 December 2026. Settings, database,
