@@ -21,6 +21,7 @@ every choice the program makes is recorded, so a result can be checked and repro
 |---|---|
 | **Current version** | **1.0.0-beta** - with Gaia DR4 |
 | **Download** | [Releases](https://github.com/uhlarmilan-create/VYVAR-release/releases): `VYVAR-<version>-win64.zip` (Windows), `VYVAR-<version>-linux-x64.tar.gz` (Linux), `VYVAR-<version>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5), `SHA256SUMS` |
+| **What's new** | [CHANGELOG.md](CHANGELOG.md) - latest packages: 18 December 2026 |
 | **User manual** | [English (PDF)](docs/VYVAR_Manual_EN.pdf) - [Czech (PDF)](docs/VYVAR_Manual_CZ.pdf) |
 | **Sample report** | [BO CVn, 23 April 2026 (PDF, 51 pages)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - what a night run produces |
 | **Star catalogues** | Ready-made download: [Gaia DR4, whole sky to G = 15](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) (~10.5 GB), [VSX + exoplanet hosts](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) (~0.9 GB) - see below |

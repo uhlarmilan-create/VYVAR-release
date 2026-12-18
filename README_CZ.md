@@ -15,6 +15,8 @@ astrometricky vyresene svetelne krivky s exportem pro AAVSO a VarAstro a s PDF r
 `VYVAR-<verze>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5) se souborem `SHA256SUMS`.
 Aktualni verze: **1.0.0-beta** (s Gaia DR4).
 
+**Co je nove:** [CHANGELOG.md](CHANGELOG.md) (anglicky) - posledni balicky: 18. prosince 2026.
+
 **Prirucka:** [cesky (PDF)](docs/VYVAR_Manual_CZ.pdf) - [anglicky (PDF)](docs/VYVAR_Manual_EN.pdf).
 
 **Ukazkovy report:** [BO CVn, 23. 4. 2026 (PDF, 51 stran)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - co vytvori zpracovani jedne noci
