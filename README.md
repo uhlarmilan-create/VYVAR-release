@@ -21,7 +21,7 @@ every choice the program makes is recorded, so a result can be checked and repro
 |---|---|
 | **Current version** | **1.0.0-beta** - with Gaia DR4 |
 | **Download** | [Releases](https://github.com/uhlarmilan-create/VYVAR-release/releases): `VYVAR-<version>-win64.zip` (Windows), `VYVAR-<version>-linux-x64.tar.gz` (Linux), `VYVAR-<version>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5), `SHA256SUMS` |
-| **What's new** | [CHANGELOG.md](CHANGELOG.md) - latest packages: 18 December 2026 |
+| **What's new** | [CHANGELOG.md](CHANGELOG.md) - latest packages: 20 December 2026 |
 | **User manual** | [English (PDF)](docs/VYVAR_Manual_EN.pdf) - [Czech (PDF)](docs/VYVAR_Manual_CZ.pdf) |
 | **Sample report** | [BO CVn, 23 April 2026 (PDF, 51 pages)](docs/VYVAR_sample_report_BO_CVn_20260423.pdf) - what a night run produces |
 | **Star catalogues** | Ready-made download: [Gaia DR4, whole sky to G = 15](https://drive.google.com/file/d/1epEP710lo2l_6-SyXaPZMXWZb8PZB7x0/view?usp=drive_link) (~10.5 GB), [VSX + exoplanet hosts](https://drive.google.com/file/d/1_asDBVQMqJOGUobHNqpsJI6ZhWZwaO_P/view?usp=drive_link) (~0.9 GB) - see below |
@@ -46,7 +46,7 @@ and the methods with their references (Part III).
 | 6 | Plate solve | The best frame becomes the MASTERSTAR, the reference of the night, plate-solved against Gaia DR4. |
 | 7 | Alignment | Every frame is registered onto the MASTERSTAR pixel grid. |
 | 8 | Per-frame catalogues | Every star of the MASTERSTAR is measured on every frame. |
-| 9 | Targets and comparison stars | Known variables (AAVSO VSX) and exoplanet hosts in the field become targets; comparison stars are chosen for each. |
+| 9 | Targets and comparison stars | Known variables (AAVSO VSX) and exoplanet hosts in the field become targets - or only the stars of your own target list; comparison stars are chosen for each. |
 | 10 | Aperture photometry | Light curves with the ensemble zero point and the full error budget; times in BJD_TDB. |
 | 11 | Trust and exports | GREEN / YELLOW / RED verdict per target; AAVSO Extended Format and VarAstro files. |
 | 12 | Field search | Search of the whole field for new variable stars. |
@@ -70,6 +70,9 @@ and the methods with their references (Part III).
 - **DEEPSTAR (optional)**: photometry on the stack of the night's frames for variables too faint for a single exposure,
   for example cataclysmic variables at minimum - one magnitude or a "fainter than" limit per star and night, with its
   own report and AAVSO files.
+- **Your own target list (optional)**: a CSV file with the names of the stars you follow (`AH Cep`, `V844_Her`, ...;
+  coordinates only for a star that is not in VSX yet). VYVAR checks the names against VSX when a run starts, measures
+  only these stars and writes one AAVSO file of the night with all of them, to upload to WebObs at once.
 - Interactive views of all of this in the graphical interface (a local web page in your browser).
 
 ![Variability of a target](img/gui_variability.jpg)

@@ -1,5 +1,26 @@
 # Changelog (VYVAR-release)
 
+## 1.0.0-beta - updated packages of 20 December 2026 (fourth set)
+
+Same version; these packages replace the 1.0.0-beta downloads of 18 December 2026. Replace only the program folder;
+settings, database, catalogues and processed fields stay as they are.
+
+- **Your own target list** (setting `target_list`, Settings > Photometry): a CSV file in the folder `targets` of the data
+  folder with the column `name` - the VSX names of the stars you follow, written as you like (`AH_Cep`, `ah cep`,
+  `V844 Her` = `V0844 Her`) - and, optional, `ra` and `dec` for a star that is not in VSX yet (a transient). When a run
+  starts, VYVAR checks every name in its VSX catalogue and then in VSX itself (the local catalogue stops at a magnitude
+  limit); a name VSX does not know and without coordinates is a typo, and the run does not start. Only the stars of the
+  list are measured, in the light curves and in the DEEPSTAR, whatever their VSX type; the other known variables still
+  stay out of the comparison stars, and the search for new variables of the field runs as before. Empty = every
+  variable of the field, as before.
+- **One AAVSO file for the night**: with a target list, each run also writes `Archive/AAVSO/<field>.txt` (a night batch:
+  `Archive/AAVSO/<night folder>.txt`) with the observations of every star of the list, to upload to WebObs at once:
+  the six parameter lines of the format and the data lines of the files of the stars that are ready to submit. The file
+  of each star stays, with its description.
+- **Faster when the Gaia archive is slow**: a Gaia server that fails (busy, time-out) is no longer asked again by every
+  later query of the run. One run waited 40 minutes on a server that answered "unavailable" after two minutes each time.
+- DEEPSTAR: a target without a VSX name (an exoplanet host, a star of the list) is named in its table.
+
 ## 1.0.0-beta - updated packages of 18 December 2026 (third set)
 
 Same version; these packages replace the 1.0.0-beta downloads of 17 December 2026. Replace only the program folder.

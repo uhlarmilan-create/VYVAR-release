@@ -15,7 +15,7 @@ astrometricky vyresene svetelne krivky s exportem pro AAVSO a VarAstro a s PDF r
 `VYVAR-<verze>-linux-aarch64.tar.gz` (Raspberry Pi 4 / 5) se souborem `SHA256SUMS`.
 Aktualni verze: **1.0.0-beta** (s Gaia DR4).
 
-**Co je nove:** [CHANGELOG.md](CHANGELOG.md) (anglicky) - posledni balicky: 18. prosince 2026.
+**Co je nove:** [CHANGELOG.md](CHANGELOG.md) (anglicky) - posledni balicky: 20. prosince 2026.
 
 **Prirucka:** [cesky (PDF)](docs/VYVAR_Manual_CZ.pdf) - [anglicky (PDF)](docs/VYVAR_Manual_EN.pdf).
 
@@ -38,6 +38,9 @@ Kapitola 2 prirucky je navod k instalaci; kratka verze je v [INSTALL_VYVAR_CZ.md
   hvezd, systematiky, casove znacky (BJD_TDB), statistiky promennosti.
 - Cile jsou zname promenne hvezdy a hostitele exoplanet v poli (AAVSO VSX, NASA exoplanet archive);
   novi kandidati promennosti se oznaci.
+- **Vlastni seznam cilu (volitelne)**: soubor CSV se jmeny hvezd, ktere sledujete (`AH Cep`, `V844_Her`, ...; souradnice
+  jen pro hvezdu, ktera jeste neni ve VSX). VYVAR jmena pri startu behu overi ve VSX, meri jen tyto hvezdy a zapise
+  jeden soubor AAVSO za noc se vsemi, k nahrani do WebObs najednou.
 - Mono i jednosnimkove barevne (OSC) kamery; barevna transformace do pasem Johnson-Cousins podle Gaia; v pasmech
   Sloan g, r, i maji srovnavaci hvezdy magnitudy ze synteticke fotometrie Gaia.
 - Export v AAVSO Extended Format a pro VarAstro, PDF reporty s matici metod a referencemi.
